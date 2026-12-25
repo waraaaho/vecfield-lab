@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vecfield-lab — Offline 3D Vector Calculus Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>vecfield-lab</h1>
+      <p class="subtitle">Offline 3D Vector-Field, Curvilinear Manifold &amp; Integral Theorem Workbench</p>
+    </div>
+    <div class="badge" id="status-badge">Ready</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <div class="control-group">
+        <label for="field-select">Vector Field</label>
+        <select id="field-select"></select>
+      </div>
+      <div class="control-group">
+        <label for="plane-select">Slice Plane</label>
+        <select id="plane-select">
+          <option value="xy">XY Plane (z = offset)</option>
+          <option value="xz">XZ Plane (y = offset)</option>
+          <option value="yz">YZ Plane (x = offset)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="offset-slider">Slice Offset: <span id="offset-val">0.0</span></label>
+        <input id="offset-slider" type="range" min="-1.0" max="1.0" step="0.2" value="0.0" />
+      </div>
+      <div class="control-group inline">
+        <label><input id="toggle-flows" type="checkbox" checked /> Show Flow Lines</label>
+        <label><input id="toggle-div" type="checkbox" checked /> Divergence Shading</label>
+      </div>
+      <button id="run-theorems-btn" type="button">Verify Integral Theorems</button>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>2D Coordinate Slice &amp; Flow Lines</h2>
+          <span id="field-formula" class="mono"></span>
+        </div>
+        <canvas id="field-canvas" width="520" height="520"></canvas>
+        <p id="field-desc" class="muted"></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Integral Theorem Residuals</h2>
+          <span id="suite-summary" class="mono">Loading...</span>
+        </div>
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Theorem</th>
+              <th>Domain</th>
+              <th>LHS</th>
+              <th>RHS</th>
+              <th>Abs Err</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="theorem-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
